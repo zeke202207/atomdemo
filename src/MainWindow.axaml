@@ -1,0 +1,30 @@
+<atom:Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:atom="https://atomui.net"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaApplication2.MainWindow"
+        Title="AvaloniaApplication2">
+     
+    <StackPanel Spacing="10">
+
+         <atom:Button Content="set selected node" x:CompileBindings="False" Command="{Binding OpenCommand}" />
+
+         <atom:TreeSelect x:CompileBindings="False" 
+                          TreeItemsSource="{Binding DeptItems}"
+                          SelectedItem="{Binding SelectedDept}"
+                          HorizontalAlignment="Stretch"
+                          IsTreeDefaultExpandAll="False"
+                          IsAllowClear="False"
+                          IsFilterEnabled="False"/>
+
+         <atom:Select Mode="Single" x:CompileBindings="False" 
+                 IsGroupEnabled="True"
+                 OptionsSource="{Binding Roles}"
+                 SelectedOptions="{Binding SelectedRole, Mode = TwoWay}"
+                >
+         </atom:Select>
+
+    </StackPanel>
+</atom:Window>
